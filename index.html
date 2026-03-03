@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>你天生适合怎么搞钱？趣味测试✨</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  *{box-sizing:border-box;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto}
+  body{margin:0;padding:16px;background:#f2f7fb;color:#333}
+  .box{max-width:540px;margin:0 auto;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.08)}
+  .content{padding:28px 24px}
+
+  /* 开始页 */
+  .start{display:block;text-align:center}
+  .start.hide{display:none}
+  .title{font-size:26px;font-weight:700;color:#4a90e2;margin:10px 0 6px}
+  .sub-title{color:#888;font-size:15px;margin-bottom:22px}
+  .info{background:#f7faff;border-radius:16px;padding:18px;text-align:left;margin-bottom:14px}
+  .info h4{color:#4a90e2;margin:0 0 8px;font-size:15px}
+  .info p{margin:5px 0;color:#555;font-size:14px}
+  .start-btn{width:100%;background:#4a90e2;color:#fff;border:none;border-radius:16px;padding:16px;font-size:16px;font-weight:600;margin-top:10px}
+
+  /* 测试页 */
+  .test{display:none}
+  .test.show{display:block}
+  .progress{height:8px;background:#e6f0fb;border-radius:99px;margin-bottom:20px}
+  .progress-bar{height:100%;background:#4a90e2;width:0%;transition:width 0.3s}
+  .question{display:none}
+  .question.active{display:block}
+  .q-num{color:#4a90e2;font-size:14px;margin-bottom:6px}
+  .q-text{font-size:17px;font-weight:600;line-height:1.5;margin-bottom:18px}
+  .option{padding:14px 16px;border:1px solid #eee;border-radius:16px;margin-bottom:10px;background:#fafafa;cursor:pointer}
+  .option.selected{border-color:#4a90e2;background:#f0f7ff}
+  .btn-group{display:flex;gap:10px;margin-top:16px}
+  .btn{flex:1;padding:14px;border-radius:16px;font-size:15px;font-weight:600;border:none}
+  .btn-back{background:#f0f0f0;color:#555}
+  .btn-next{background:#4a90e2;color:#fff}
+
+  /* 结果页 */
+  .result{display:none;margin-top:24px;text-align:center}
+  .result-tag{background:#e6f0fb;color:#4a90e2;font-size:14px;font-weight:700;padding:6px 14px;border-radius:99px;display:inline-block;margin-bottom:12px}
+  .result-title{font-size:22px;font-weight:700;color:#333;margin-bottom:16px}
+  .chart-box{height:300px;margin:10px auto 24px}
+  .result-card{background:#f7faff;border-radius:14px;padding:16px;text-align:left;margin-bottom:12px;line-height:1.6}
+  .result-card strong{color:#4a90e2}
+</style>
+</head>
+<body>
+
+<div class="box">
+<div class="content">
+
+  <!-- 开始页 -->
+  <div class="start" id="startPage">
+    <div class="title">你天生适合怎么搞钱？</div>
+    <div class="sub-title">超准趣味测试｜打工人必测😎</div>
+
+    <div class="info">
+      <h4>🎯 测完你就知道：</h4>
+      <p>• 你是天生老板命，还是快乐打工人</p>
+      <p>• 你靠什么天赋轻松搞钱不内耗</p>
+      <p>• 最适合你的人生路线与节奏</p>
+      <p>• 你未来是暴富、稳定还是躺赢</p>
+    </div>
+
+    <div class="info">
+      <h4>✨ 6种搞笑又准的结果：</h4>
+      <p>1. 天生掌舵人｜自带老板光环</p>
+      <p>2. 职场深耕者｜靠谱金牌员工</p>
+      <p>3. 独立造梦者｜自由职业天花板</p>
+      <p>4. 技术大拿｜靠实力闷声发财</p>
+      <p>5. 佛系生活家｜躺平也很幸福</p>
+      <p>6. 黄金合伙人｜合作就能起飞</p>
+    </div>
+
+    <button class="start-btn" id="startBtn">开始搞钱测试 🚀</button>
+  </div>
+
+  <!-- 测试页 - 优化选项权重 -->
+  <div class="test" id="testPage">
+    <div class="progress"><div class="progress-bar" id="bar"></div></div>
+
+    <!-- 核心题：领导力、风险承受、主导权 - 权重更高 -->
+    <div class="question active" data-q="1" data-core="true">
+      <div class="q-num">第 1 题 / 16 题</div>
+      <div class="q-text">团队陷入混乱没人负责，你会？</div>
+      <div class="option" data-type="c" data-score="3">A 立刻站出来，快速定方向分工</div>
+      <div class="option" data-type="x" data-score="2">B 找核心人商量，一起牵头解决</div>
+      <div class="option" data-type="w" data-score="2">C 等上级安排，按指令执行</div>
+      <div class="option" data-type="b" data-score="1">D 尽量避开，不想承担责任</div>
+    </div>
+
+    <div class="question" data-q="2" data-core="true">
+      <div class="q-num">第 2 题 / 16 题</div>
+      <div class="q-text">面对一个高风险高回报的机会，你？</div>
+      <div class="option" data-type="c" data-score="3">A 深入分析后，果断抓住</div>
+      <div class="option" data-type="f" data-score="2">B 小范围尝试，验证可行性</div>
+      <div class="option" data-type="w" data-score="1">C 风险太大，果断放弃</div>
+      <div class="option" data-type="b" data-score="1">D 不敢碰，只想安稳</div>
+    </div>
+
+    <div class="question" data-q="3" data-core="true">
+      <div class="q-num">第 3 题 / 16 题</div>
+      <div class="q-text">工作时，你对“主导权”的需求？</div>
+      <div class="option" data-type="c" data-score="3">A 必须由我主导，按我的想法来</div>
+      <div class="option" data-type="f" data-score="3">B 完全自主，不想被任何人干涉</div>
+      <div class="option" data-type="x" data-score="2">C 团队协商，大家意见一致就好</div>
+      <div class="option" data-type="w" data-score="1">D 听领导的，不用自己操心</div>
+    </div>
+
+    <!-- 常规题：兴趣、模式、心态 -->
+    <div class="question" data-q="4">
+      <div class="q-num">第 4 题 / 16 题</div>
+      <div class="q-text">你理想的收入模式是？</div>
+      <div class="option" data-type="c" data-score="2">A 上不封顶，多劳多得，靠能力赚大钱</div>
+      <div class="option" data-type="w" data-score="2">B 每月固定，五险一金齐全，超安心</div>
+      <div class="option" data-type="f" data-score="2">C 时间自由，收入随能力增长，不被约束</div>
+      <div class="option" data-type="b" data-score="1">D 够花就行，不用太辛苦</div>
+    </div>
+
+    <div class="question" data-q="5">
+      <div class="q-num">第 5 题 / 16 题</div>
+      <div class="q-text">被批评后，你的第一反应是？</div>
+      <div class="option" data-type="c" data-score="2">A 不服输，立刻改进证明自己</div>
+      <div class="option" data-type="w" data-score="2">B 虚心接受，认真修改避免再犯</div>
+      <div class="option" data-type="f" data-score="2">C 坚持自己的判断，合理的才改</div>
+      <div class="option" data-type="b" data-score="1">D 很委屈，想逃避这份工作</div>
+    </div>
+
+    <div class="question" data-q="6">
+      <div class="q-num">第 6 题 / 16 题</div>
+      <div class="q-text">你更享受哪种工作状态？</div>
+      <div class="option" data-type="m" data-score="3">A 专注深耕，把一件事做到极致</div>
+      <div class="option" data-type="c" data-score="2">B 统筹全局，带着大家一起成事</div>
+      <div class="option" data-type="f" data-score="2">C 天马行空，用创意解决问题</div>
+      <div class="option" data-type="x" data-score="2">D 协调沟通，让团队协作更顺畅</div>
+    </div>
+
+    <div class="question" data-q="7">
+      <div class="q-num">第 7 题 / 16 题</div>
+      <div class="q-text">面对重复机械的工作，你？</div>
+      <div class="option" data-type="w" data-score="2">A 熟练后很轻松，能接受</div>
+      <div class="option" data-type="c" data-score="2">B 会想办法优化流程，提高效率</div>
+      <div class="option" data-type="f" data-score="3">C 完全受不了，会立刻想换工作</div>
+      <div class="option" data-type="b" data-score="1">D 只要不忙，重复也没关系</div>
+    </div>
+
+    <div class="question" data-q="8">
+      <div class="q-num">第 8 题 / 16 题</div>
+      <div class="q-text">空闲时间，你会把精力放在？</div>
+      <div class="option" data-type="c" data-score="2">A 拓展人脉，寻找新机会</div>
+      <div class="option" data-type="w" data-score="2">B 学习职场技能，提升竞争力</div>
+      <div class="option" data-type="f" data-score="2">C 发展兴趣，把爱好变成技能</div>
+      <div class="option" data-type="b" data-score="1">D 彻底放松，追剧睡觉陪家人</div>
+    </div>
+
+    <div class="question" data-q="9">
+      <div class="q-num">第 9 题 / 16 题</div>
+      <div class="q-text">朋友找你帮忙，通常是因为？</div>
+      <div class="option" data-type="m" data-score="2">A 你专业能力强，能解决疑难问题</div>
+      <div class="option" data-type="c" data-score="2">B 你有主见，能帮他们做决定</div>
+      <div class="option" data-type="x" data-score="2">C 你情商高，能协调矛盾</div>
+      <div class="option" data-type="b" data-score="1">D 你性格好，能听他们倾诉</div>
+    </div>
+
+    <div class="question" data-q="10">
+      <div class="q-num">第 10 题 / 16 题</div>
+      <div class="q-text">做决定时，你最在意的是？</div>
+      <div class="option" data-type="c" data-score="2">A 发展前景，是否能实现价值</div>
+      <div class="option" data-type="w" data-score="2">B 稳定性，是否有保障</div>
+      <div class="option" data-type="f" data-score="2">C 喜好度，是否是自己喜欢的</div>
+      <div class="option" data-type="b" data-score="1">D 轻松度，是否不用太费力</div>
+    </div>
+
+    <div class="question" data-q="11" data-core="true">
+      <div class="q-num">第 11 题 / 16 题</div>
+      <div class="q-text">如果创业失败/自由职业没收入，你能接受多久？</div>
+      <div class="option" data-type="c" data-score="3">A 1年以上，有信心东山再起</div>
+      <div class="option" data-type="f" data-score="2">B 3-6个月，会立刻调整方向</div>
+      <div class="option" data-type="w" data-score="1">C 1个月内，立刻找稳定工作</div>
+      <div class="option" data-type="b" data-score="1">D 完全不能接受，绝不尝试</div>
+    </div>
+
+    <div class="question" data-q="12">
+      <div class="q-num">第 12 题 / 16 题</div>
+      <div class="q-text">你对“规则”的态度是？</div>
+      <div class="option" data-type="w" data-score="2">A 规则能带来秩序，很重要</div>
+      <div class="option" data-type="c" data-score="2">B 规则是用来打破的，适合就好</div>
+      <div class="option" data-type="f" data-score="3">C 讨厌规则，只想按自己的方式来</div>
+      <div class="option" data-type="x" data-score="2">D 灵活应对，不触犯底线就好</div>
+    </div>
+
+    <div class="question" data-q="13">
+      <div class="q-num">第 13 题 / 16 题</div>
+      <div class="q-text">遇到挫折，你恢复的速度？</div>
+      <div class="option" data-type="c" data-score="2">A 超快，睡一觉就满血复活</div>
+      <div class="option" data-type="m" data-score="2">B 先冷静分析，再慢慢恢复</div>
+      <div class="option" data-type="b" data-score="1">C 很慢，需要很久才能释怀</div>
+      <div class="option" data-type="f" data-score="2">D 换个方向，就当是新开始</div>
+    </div>
+
+    <div class="question" data-q="14">
+      <div class="q-num">第 14 题 / 16 题</div>
+      <div class="q-text">你更希望被别人评价为？</div>
+      <div class="option" data-type="c" data-score="2">A 有魄力、有远见的领导者</div>
+      <div class="option" data-type="w" data-score="2">B 靠谱、踏实的好伙伴</div>
+      <div class="option" data-type="m" data-score="2">C 专业、厉害的技术大神</div>
+      <div class="option" data-type="f" data-score="2">D 独特、有才华的创作者</div>
+    </div>
+
+    <div class="question" data-q="15">
+      <div class="q-num">第 15 题 / 16 题</div>
+      <div class="q-text">对于“加班”，你的看法是？</div>
+      <div class="option" data-type="c" data-score="2">A 为自己的目标，自愿加班没问题</div>
+      <div class="option" data-type="w" data-score="1">B 偶尔可以，长期不行</div>
+      <div class="option" data-type="f" data-score="2">C 拒绝无效加班，只在状态好时工作</div>
+      <div class="option" data-type="b" data-score="1">D 坚决不加班，到点就走</div>
+    </div>
+
+    <div class="question" data-q="16" data-core="true">
+      <div class="q-num">第 16 题 / 16 题</div>
+      <div class="q-text">如果可以重新选择，你会选？</div>
+      <div class="option" data-type="c" data-score="3">A 自己当老板，掌控人生</div>
+      <div class="option" data-type="w" data-score="3">B 大公司稳定岗，稳步晋升</div>
+      <div class="option" data-type="f" data-score="3">C 自由职业，为自己而活</div>
+      <div class="option" data-type="b" data-score="2">D 轻松工作，多陪家人</div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn btn-back" id="back">← 返回</button>
+      <button class="btn btn-next" id="next">下一题 →</button>
+    </div>
+
+    <!-- 结果页 -->
+    <div class="result" id="result">
+      <div class="result-tag" id="rtag"></div>
+      <div class="result-title" id="rtitle"></div>
+      <div class="chart-box"><canvas id="chart"></canvas></div>
+      <div class="result-card"><strong>你的核心特质：</strong><span id="t1"></span></div>
+      <div class="result-card"><strong>最适配路径：</strong><span id="t2"></span></div>
+      <div class="result-card"><strong>你的天赋优势：</strong><span id="t3"></span></div>
+      <div class="result-card"><strong>专属成长建议：</strong><span id="t4"></span></div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<script>
+document.getElementById('startBtn').onclick = function(){
+  document.getElementById('startPage').classList.add('hide')
+  document.getElementById('testPage').classList.add('show')
+}
+
+const total = 16
+let cur = 1
+// 存储答案：{题数: {type: '', score: ''}}
+let ans = {}
+
+function update(){
+  document.getElementById('bar').style.width = ((cur-1)/total)*100 + '%'
+}
+
+function show(q){
+  document.querySelectorAll('.question').forEach(x=>x.classList.remove('active'))
+  document.querySelector(`.question[data-q="${q}"]`).classList.add('active')
+  cur = q
+  update()
+  // 清除选中状态
+  document.querySelectorAll('.option').forEach(x=>x.classList.remove('selected'))
+  // 恢复已选答案
+  if(ans[q]){
+    const selectedOption = document.querySelector(`.question[data-q="${q}"] .option[data-type="${ans[q].type}"][data-score="${ans[q].score}"]`)
+    if(selectedOption) selectedOption.classList.add('selected')
+  }
+}
+
+// 选项点击事件
+document.querySelectorAll('.option').forEach(opt=>{
+  opt.onclick = function(){
+    const q = +this.closest('.question').dataset.q
+    // 存储类型和分数
+    ans[q] = {
+      type: this.dataset.type,
+      score: +this.dataset.score
+    }
+    // 选中样式
+    this.closest('.question').querySelectorAll('.option').forEach(x=>x.classList.remove('selected'))
+    this.classList.add('selected')
+    // 自动跳题
+    setTimeout(()=>{
+      if(cur < total) show(cur+1)
+      else showResult()
+    },300)
+  }
+})
+
+// 按钮事件
+document.getElementById('next').onclick = function(){
+  if(!ans[cur]) return alert('选一个答案再继续哦～')
+  if(cur < total) show(cur+1)
+  else showResult()
+}
+
+document.getElementById('back').onclick = function(){
+  if(cur > 1) show(cur-1)
+}
+
+// 核心：精准判定逻辑
+function showResult(){
+  document.querySelector('.btn-group').style.display = 'none'
+  document.getElementById('result').style.display = 'block'
+
+  // 1. 加权计分：初始化总分
+  let scores = {
+    c: 0, // 创业（掌舵人）
+    w: 0, // 职场（深耕者）
+    f: 0, // 自由（造梦者）
+    m: 0, // 技术（大拿）
+    b: 0, // 佛系（生活家）
+    x: 0  // 合伙（合伙人）
+  }
+
+  // 2. 计算加权总分（核心题分数*1.5，常规题*1）
+  for(let q in ans){
+    const question = document.querySelector(`.question[data-q="${q}"]`)
+    const weight = question.hasAttribute('data-core') ? 1.5 : 1
+    scores[ans[q].type] += ans[q].score * weight
+  }
+
+  // 3. 排序获取最高分类型
+  const sortedScores = Object.entries(scores).sort((a,b)=>b[1]-a[1])
+  const topType = sortedScores[0][0]
+  const topScore = sortedScores[0][1]
+  const secondScore = sortedScores[1][1]
+  const scoreDiff = topScore - secondScore
+
+  // 4. 最终结果判定（区分强适配和弱适配）
+  let tag, title, t1, t2, t3, t4
+  const strongMatch = scoreDiff > 3 // 分差大于3为强适配
+
+  if(topType === 'c'){
+    tag = strongMatch ? '天生掌舵人' : '潜力创业者'
+    title = strongMatch ? '你是天生的创业领袖！' : '你有创业潜力，再沉淀更稳！'
+    t1 = '你拥有极强的领导力、决策力和风险承受能力，面对未知从不畏惧，习惯主导局面，有清晰的目标感和执行力，是天生的组织者和推动者。'
+    t2 = strongMatch ? '独立创业、项目操盘、团队负责人，完全主导自己的事业方向，是最适合你的路。' : '先从项目负责人、小成本试错开始，积累经验和资源后，再正式开启创业之路。'
+    t3 = '超强的抗压能力、精准的判断力、出色的统筹能力，以及为结果负责的担当，是你最大的底牌。'
+    t4 = strongMatch ? '不必犹豫，你的魄力和能力足以支撑你走得更远，记得偶尔放慢脚步，倾听团队的声音。' : '别急着全盘投入，先在现有岗位积累核心资源和行业经验，时机成熟时，你的爆发力会惊艳所有人。'
+  }else if(topType === 'w'){
+    tag = strongMatch ? '职场深耕者' : '稳定适配者'
+    title = strongMatch ? '稳定职场是你的舒适圈！' : '你适合稳定环境，深耕更有收获！'
+    t1 = '你追求安稳、注重规则，做事踏实靠谱、责任心强，情绪稳定不易内耗，擅长在既定框架内把事情做到极致，是团队里不可或缺的中坚力量。'
+    t2 = strongMatch ? '大型企业、国企、事业单位的核心岗位，长期深耕一个领域，走稳步晋升路线。' : '规则清晰、氛围稳定的中小企业，先积累经验，再寻找晋升或深耕的机会。'
+    t3 = '极强的执行力、高度的责任心、良好的职业素养，以及在一个领域长期深耕的耐心，让你越做越有价值。'
+    t4 = strongMatch ? '你的踏实和坚持，会让你在职场中稳步上升，不必羡慕别人的快节奏，稳扎稳打就是你的优势。' : '可以适当跳出舒适圈，学习一些新技能，让自己在稳定中拥有更多选择的底气。'
+  }else if(topType === 'f'){
+    tag = strongMatch ? '独立造梦者' : '自由向往者'
+    title = strongMatch ? '自由职业是你的最佳选择！' : '你向往自由，适合轻自由职业！'
+    t1 = '你极度渴望自由，讨厌被束缚，有独特的创意和才华，自我驱动力强，擅长独立完成工作，能在无拘无束的环境中发挥最大价值。'
+    t2 = strongMatch ? '自媒体、内容创作、独立设计、咨询顾问等自由职业，完全掌控自己的时间和工作内容。' : '兼职自由职业、远程工作，先保留稳定收入，再慢慢过渡到完全自由的状态。'
+    t3 = '充沛的创造力、快速的学习能力、极强的自律性，以及把爱好变成职业的热情，是你自由搞钱的核心资本。'
+    t4 = strongMatch ? '保持自律，规划好时间，你的自由和才华会让你收获属于自己的精彩，不必在意别人的眼光。' : '先培养一项能变现的核心技能，建立自律的工作习惯，当你能稳定产出价值时，自由就会如约而至。'
+  }else if(topType === 'm'){
+    tag = strongMatch ? '技术大拿' : '专业深耕者'
+    title = strongMatch ? '专业领域是你的王者赛道！' : '你适合走专业路线，越深耕越值钱！'
+    t1 = '你性格沉静、专注力极强，喜欢深耕一件事，不浮躁、不张扬，习惯用专业能力说话，对技术或专业有极致的追求，是典型的“靠本事吃饭”的人。'
+    t2 = strongMatch ? '技术专家、资深设计师、行业顾问、研究员，走专业化、专家化路线，成为领域内的权威。' : '先在企业中积累专业经验，考取相关证书，逐步向核心技术岗或专家岗靠拢。'
+    t3 = '超强的专注力、严谨的逻辑思维、出色的问题解决能力，以及对专业的执着追求，让你成为不可替代的人才。'
+    t4 = strongMatch ? '继续深耕你的专业领域，你的专注和专业，终会为你赢得尊重和丰厚的回报，不必刻意合群。' : '找到自己真正感兴趣的专业方向，沉下心来长期投入，时间会给你最好的答案。'
+  }else if(topType === 'b'){
+    tag = strongMatch ? '佛系生活家' : '轻松适配者'
+    title = strongMatch ? '开心生活是你的终极目标！' : '你适合轻松工作，享受生活！'
+    t1 = '你心态平和、知足常乐，不喜欢内卷和争抢，把生活质量和幸福感放在第一位，情绪稳定、自愈力强，能在平凡的日子里找到属于自己的小美好。'
+    t2 = strongMatch ? '节奏慢、压力小的工作，如行政、后勤、图书馆管理员等，兼顾工作和生活。' : '氛围轻松、不强制加班的中小企业，把更多精力放在家人和自己身上。'
+    t3 = '极佳的情绪管理能力、强大的自愈力、知足常乐的心态，以及发现生活美好的眼睛，让你活得松弛又治愈。'
+    t4 = strongMatch ? '不必为了别人的期待而内卷，你的生活态度本身就是一种幸福，健康、开心就是你最大的财富。' : '可以培养一项轻松的爱好，丰富自己的生活，在轻松工作的同时，也能拥有属于自己的小确幸。'
+  }else{
+    tag = strongMatch ? '黄金合伙人' : '协作适配者'
+    title = strongMatch ? '你是天生的黄金合伙人！' : '你适合协作模式，合作共赢！'
+    t1 = '你情商高、人缘好，擅长沟通协调，懂得换位思考，能很好地平衡各方利益，适应力强，既不喜欢独自承担压力，也不喜欢过于死板的规则，是团队里的“润滑剂”。'
+    t2 = strongMatch ? '创业合伙人、项目合作、斜杠青年，与志同道合的人一起做事，发挥你的协调和沟通优势。' : '团队协作性强的工作，如项目经理、人力资源、商务合作，在协作中实现自己的价值。'
+    t3 = '出色的沟通能力、极高的情商、强大的资源整合能力，以及灵活的应变能力，让你成为团队中不可或缺的合作伙伴。'
+    t4 = strongMatch ? '找到和你同频的合作伙伴，你的温柔和能力会让团队走得更远，记得保持自己的原则和边界。' : '多参与团队合作项目，积累协作经验，当你遇到合适的伙伴时，你的潜力会被无限放大。'
+  }
+
+  // 填充结果
+  document.getElementById('rtag').innerText = tag
+  document.getElementById('rtitle').innerText = title
+  document.getElementById('t1').innerText = t1
+  document.getElementById('t2').innerText = t2
+  document.getElementById('t3').innerText = t3
+  document.getElementById('t4').innerText = t4
+
+  // 生成精准图表（使用实际得分，不再是估算）
+  new Chart(document.getElementById('chart'),{
+    type:'radar',
+    data:{
+      labels:['创业适配度','职场稳定度','自由向往度','专业深耕度','生活轻松度','协作适配度'],
+      datasets:[{
+        label: '你的适配度',
+        data:[
+          scores.c,
+          scores.w,
+          scores.f,
+          scores.m,
+          scores.b,
+          scores.x
+        ],
+        backgroundColor:'rgba(74,144,226,0.1)',
+        borderColor:'#4a90e2',
+        borderWidth:2,
+        pointBackgroundColor:'#4a90e2'
+      }]
+    },
+    options:{
+      scales:{
+        r:{
+          beginAtZero:true,
+          max: 72, // 满分上限（16题，每题最高3分，核心题*1.5）
+          ticks:{
+            stepSize: 12
+          }
+        }
+      },
+      plugins:{
+        legend:{
+          display: false
+        }
+      }
+    }
+  })
+}
+
+// 初始化显示第一题
+show(1)
+</script>
+</body>
+</html>
